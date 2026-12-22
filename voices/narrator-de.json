@@ -1,0 +1,7 @@
+{
+  "name": "narrator-de",
+  "mode": "custom",
+  "speaker": "Ryan",
+  "language": "German",
+  "instruct": "Ruhiger, sachlicher technischer Erzähler in gemäßigtem Dokumentar-Tempo. Klar artikuliert, ohne Pathos."
+}
