@@ -3,7 +3,10 @@ __pycache__/
 *.pyc
 out/
 tmp/
+operator/
+voices/jan.json
 *.wav
 *.mp3
 *.flac
 !voices/.keep
+operator/

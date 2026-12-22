@@ -5,7 +5,7 @@ VOX_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 VENV_DIR="$VOX_DIR/.venv"
 
 echo "[vox] Creating Python 3.12 venv at $VENV_DIR..."
-uv venv --python 3.12 "$VENV_DIR"
+uv venv --clear --python 3.12 "$VENV_DIR"
 
 echo "[vox] Installing qwen-tts + soundfile..."
 uv pip install --python "$VENV_DIR/bin/python" -U qwen-tts soundfile

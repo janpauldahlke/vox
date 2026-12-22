@@ -168,12 +168,14 @@ def cmd_speak(args) -> int:
             ref_audio=ref_audio,
             ref_text=ref_text or None,
             x_vector_only_mode=not bool(ref_text),
+            max_new_tokens=512,
         )
     elif mode == "design":
         wavs, sr = model.generate_voice_design(
             text=args.text,
             language=language,
             instruct=instruct,
+            max_new_tokens=512,
         )
     else:
         wavs, sr = model.generate_custom_voice(
@@ -181,6 +183,7 @@ def cmd_speak(args) -> int:
             language=language,
             speaker=speaker,
             instruct=instruct or "",
+            max_new_tokens=512,
         )
 
     out_path = Path(args.out)
@@ -245,12 +248,14 @@ def cmd_batch(args) -> int:
                 text=text,
                 language=lang,
                 voice_clone_prompt=clone_prompt,
+                max_new_tokens=512,
             )
         elif mode == "design":
             wavs, sr = model.generate_voice_design(
                 text=text,
                 language=lang,
                 instruct=inst,
+                max_new_tokens=512,
             )
         else:
             wavs, sr = model.generate_custom_voice(
@@ -258,6 +263,7 @@ def cmd_batch(args) -> int:
                 language=lang,
                 speaker=spk,
                 instruct=inst or "",
+                max_new_tokens=512,
             )
 
         dur = write_wav(wav_path, wavs[0], sr)
